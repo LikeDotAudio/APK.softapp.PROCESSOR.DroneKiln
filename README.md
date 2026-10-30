@@ -43,3 +43,7 @@ The principles the code follows, and where it shows them:
 - **The audio never leaves the page.** Every transform is local; no upload path exists. — `index.html` (header `MUST NOT`)
 - **No machinery.** One file, no build, no framework. — `index.html`
 - **Where it does not hold:** the header comment says the file carries no `display.json` on purpose until PLAN-204.01 is ruled on, but a `display.json` sits beside it (and has since the repository's first commit), and PLAN-204.01 is no longer in the roadmap. The manifest's description also says "FFT 2048 … overlap-add synthesis": 2048 is the assay FFT; the stretch window is variable.
+
+<!-- wiki:smoke -->
+**Smoke test** — ✅ PASS 2/2 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
+<!-- /wiki:smoke -->
