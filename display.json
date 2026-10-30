@@ -7,15 +7,6 @@
   "kind": "web",
   "class": "execution",
   "app": "APK:Softapps/PROCESSOR/PROCESSOR.DroneKiln/index.html",
-  "arraysIn": [
-    "input_audio_sample"
-  ],
-  "dataOut": [
-    "stretched_drone_stream"
-  ],
-  "dataChannels": [
-    "APK.audio/Gui/Display/DroneKiln"
-  ],
   "description": "Browser-based Paulstretch extreme audio time-stretcher and spectral drone generator. Performs per-bin phase scattering with a variable-window (256-65536 sample) overlap-add stretch, and measures source and drone through the same 2048-point Hann FFT assay.",
   "topic": "APK.audio/Gui/Display/DroneKiln",
   "autostart": false

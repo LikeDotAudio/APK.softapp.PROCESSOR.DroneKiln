@@ -12,4 +12,4 @@ The rules the kiln keeps, each with the code that keeps it (all in `index.html`)
 | **The audio never leaves the page.** Every transform is local; no upload path exists. | header `MUST NOT` (line 10); the only network reference is the Google Fonts stylesheet (line 32) | The font request still reaches Google on every open. |
 | **Protect the ears.** Output goes through a brick-wall limiter. | `createDynamicsCompressor` (line 850) | — |
 | **No machinery.** One file, no build, no framework, no dependency. | `index.html` | — |
-| **Say only what is true about the bus.** | — | `display.json` declares `APK.audio/Gui/Display/DroneKiln`; the page has no MQTT client and publishes nothing. |
+| **Say only what is true about the bus.** | `display.json` declares no `dataChannels` | The page has no MQTT client and publishes nothing, so the manifest promises no bus channel (its `arraysIn`/`dataOut`/`dataChannels` were dropped, LOOSE-processor-arrays-in-data-out-displayjson-and-utilityrenames). |

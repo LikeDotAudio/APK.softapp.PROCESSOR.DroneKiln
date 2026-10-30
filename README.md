@@ -27,7 +27,7 @@ What the page does, all in the browser:
 ## 🚀 Usage & Integration
 * **Run**: open `index.html` in a browser (from disk works; serve it over `localhost` or https to get the AudioWorklet path).
 * **Web Portal Entry**: `display.json` → `APK:Softapps/PROCESSOR/PROCESSOR.DroneKiln/index.html` (id `DroneKiln`, autostart off)
-* **Declared channels**: `display.json` lists `APK.audio/Gui/Display/DroneKiln`; the page itself has no MQTT client and publishes nothing.
+* **Declared channels**: none — the page has no MQTT client and publishes nothing, so `display.json` declares no `dataChannels`.
 * **Network**: the only network reference is the Google Fonts stylesheet; audio is never uploaded.
 * **Tests**: none.
 * **Remote Repository**: `https://github.com/LikeDotAudio/APK.softapp.PROCESSOR.DroneKiln.git`
@@ -42,7 +42,7 @@ The principles the code follows, and where it shows them:
 - **Keep going on an error.** No AudioWorklet → fall back to a ScriptProcessor rather than make no sound; an undecodable file gets a plain message and the previous sound stays loaded; a failed save says why (declined, too large, other). — `index.html` (`kilnModule` comment, `loadFile`, `toggleRec`)
 - **The audio never leaves the page.** Every transform is local; no upload path exists. — `index.html` (header `MUST NOT`)
 - **No machinery.** One file, no build, no framework. — `index.html`
-- **Where it does not hold:** `display.json` declares the bus channel `APK.audio/Gui/Display/DroneKiln`, but the page has no MQTT client and publishes nothing; the record button exists only inside the claude.ai artifact runtime.
+- **Where it does not hold:** the record button exists only inside the claude.ai artifact runtime.
 
 Each principle with its line numbers: [PRINCIPLES](Documentation/%F0%9F%8F%9BPhilosophy/PRINCIPLES.md). How it works: [ARCHITECTURE](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/ARCHITECTURE.md). How it ships: [DELIVERY](Documentation/%F0%9F%8C%8DPublishing/DELIVERY.md). The wiki home: [Documentation/README.md](Documentation/README.md).
 
