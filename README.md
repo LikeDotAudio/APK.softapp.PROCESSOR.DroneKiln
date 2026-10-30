@@ -42,7 +42,9 @@ The principles the code follows, and where it shows them:
 - **Keep going on an error.** No AudioWorklet → fall back to a ScriptProcessor rather than make no sound; an undecodable file gets a plain message and the previous sound stays loaded; a failed save says why (declined, too large, other). — `index.html` (`kilnModule` comment, `loadFile`, `toggleRec`)
 - **The audio never leaves the page.** Every transform is local; no upload path exists. — `index.html` (header `MUST NOT`)
 - **No machinery.** One file, no build, no framework. — `index.html`
-- **Where it does not hold:** the header comment says the file carries no `display.json` on purpose until PLAN-204.01 is ruled on, but a `display.json` sits beside it (and has since the repository's first commit), and PLAN-204.01 is no longer in the roadmap. The manifest's description also says "FFT 2048 … overlap-add synthesis": 2048 is the assay FFT; the stretch window is variable.
+- **Where it does not hold:** `display.json` declares the bus channel `APK.audio/Gui/Display/DroneKiln`, but the page has no MQTT client and publishes nothing; the record button exists only inside the claude.ai artifact runtime.
+
+Each principle with its line numbers: [PRINCIPLES](Documentation/%F0%9F%8F%9BPhilosophy/PRINCIPLES.md). How it works: [ARCHITECTURE](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/ARCHITECTURE.md). How it ships: [DELIVERY](Documentation/%F0%9F%8C%8DPublishing/DELIVERY.md). The wiki home: [Documentation/README.md](Documentation/README.md).
 
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 2/2 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
