@@ -13,4 +13,4 @@ Is `PROCESSOR.DroneKiln` deployed? Written by `.apk.scripts/smoke.py` from the m
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/PROCESSOR/PROCESSOR.DroneKiln`
 
-<!-- smoke:sig 6da71db24cba since 2026-10-30 12:51 EDT -->
+<!-- smoke:sig af0a3f239ed9 since 2026-10-30 12:51 EDT -->
