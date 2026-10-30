@@ -16,7 +16,7 @@
   "dataChannels": [
     "APK.audio/Gui/Display/DroneKiln"
   ],
-  "description": "Browser-based Paulstretch extreme audio time-stretcher and spectral drone generator. Performs per-bin phase scattering, FFT 2048 Hann overlap-add synthesis, and real-time spectral assay measurement.",
+  "description": "Browser-based Paulstretch extreme audio time-stretcher and spectral drone generator. Performs per-bin phase scattering with a variable-window (256-65536 sample) overlap-add stretch, and measures source and drone through the same 2048-point Hann FFT assay.",
   "topic": "APK.audio/Gui/Display/DroneKiln",
   "autostart": false
 }

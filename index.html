@@ -10,13 +10,11 @@
   MUST NOT: upload audio. Every transform runs in the page; the only network
   reference is the Google Fonts stylesheet.
 
-  RECOVERED, NOT REGISTERED. This file was published to the claude.ai artifact
+  RECOVERED, THEN DECLARED. This file was published to the claude.ai artifact
   gallery on 2026-08-27 and existed nowhere else until 2026-09-02, when
-  PLAN-204.01 pulled it back into the tree. It carries no display.json and no
-  entry in APK:OS/system/os.modules.json ON PURPOSE: whether the kiln becomes a
-  declared Soft App is the open question PLAN-204.01 holds, and recovering the
-  source was the half of that plan which needed no ruling. Do not add a manifest
-  without closing that plan.
+  PLAN-204.01 pulled it back into the tree. It is a declared Soft App: the
+  display.json beside it (there since this repository's first commit) puts it
+  on the launcher under Generators, and APK:OS/system/project-apps.json lists it.
 
   The "Record take" button only appears inside the artifact runtime — it is gated
   on window.claude.use("downloads"), which does not exist when this file is
