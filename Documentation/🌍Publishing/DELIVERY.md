@@ -9,7 +9,7 @@
   Storage-Portal (:8080) proxies `/APK:Softapps/` to it. After an edit:
   `up-stack.sh WEB.Frontend-Assets`. `PODS/POD.THIN/OS/system/project-apps.json` also lists it.
 - **The public site:** a push of the APK.audio monorepo runs its `.github/workflows/ci.yml`,
-  which FTPS-uploads the Softapps tree through `PODS/POD.THIN/WEB.Frontend-Assets/.apk.scripts/deploy.py`.
+  which FTPS-uploads the Softapps tree through `.apk.scripts/deploy.py (root)`.
   The kiln lands at https://apk.audio/APK:Softapps/PROCESSOR/PROCESSOR.DroneKiln/index.html
   (`.md` files are left out by `deploy_excludes.py`).
 - **Tested:** `npm test` (`node --test tests/*.test.mjs`, no install) — 8 headless tests of `kiln-dsp.js`. Run by hand before pushing. The monorepo smoke result is in
