@@ -1,0 +1,9 @@
+{
+  "name": "processor-dronekiln",
+  "private": true,
+  "description": "Drone Kiln — browser Paulstretch. No build, no dependencies; the tests run the DSP core (kiln-dsp.js) headless.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

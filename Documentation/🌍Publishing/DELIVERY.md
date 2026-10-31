@@ -2,7 +2,7 @@
 
 ← [Wiki home](../README.md)
 
-- **Built:** nothing to build — `index.html` and `display.json` ship as committed.
+- **Built:** nothing to build — `index.html`, `kiln-dsp.js` and `display.json` ship as committed.
 - **The bench:** the repo is a submodule at `PODS/POD.THIN/Softapps/PROCESSOR/PROCESSOR.DroneKiln`.
   The whole `PODS/POD.THIN/Softapps` tree is copied into the **web-static** image
   (`PODS/POD.THIN/WEB.Frontend-Assets/Docker/Dockerfile`, served at `/APK:Softapps/…`);
@@ -12,11 +12,17 @@
   which FTPS-uploads the Softapps tree through `PODS/POD.THIN/WEB.Frontend-Assets/.apk.scripts/deploy.py`.
   The kiln lands at https://apk.audio/APK:Softapps/PROCESSOR/PROCESSOR.DroneKiln/index.html
   (`.md` files are left out by `deploy_excludes.py`).
-- **Tests:** none. The monorepo smoke result is in
+- **Tested:** `npm test` (`node --test tests/*.test.mjs`, no install) — 8 headless tests of `kiln-dsp.js`. Run by hand before pushing. The monorepo smoke result is in
   [SMOKE](../%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md).
 
 ## Not automated
 
-- No CI in this repo, no test of the stretcher or the assay.
+- No CI in this repo (house rule: checks run by hand); `npm test` covers the stretcher and the assay math, not the page.
 - The claude.ai artifact copy (where **Record take** works) is published by hand; it is not
-  updated from this repo.
+  updated from this repo. Since 2026-10-30 the page needs `kiln-dsp.js` beside it: publish it as a supporting file (or inline it) with the next artifact copy.
+
+## Delivered from the 2026-10-30 audit
+
+- **Numeric core extracted, with headless tests** — `FFT`, `Stretcher`, the Krumhansl–Schmuckler profiles and `keyOf`, `tempoOf`, `pcOfHz` and the demo phrase's notes moved from the inline script to `kiln-dsp.js` (a classic script, so `index.html` still runs from disk; `window.KilnDSP` in the page, `module.exports` under node). The AudioWorklet is still built from those same functions by `kilnModule`. `tests/dsp.test.mjs` (`npm test`): FFT round trip at 256/2048/65 536, a sinusoid in its bin, window rounding and clamping 256–65 536, finite non-silent Stretcher output on both channels, pitch classes, the demo phrase's key from a headless render (C major — the phrase is labelled "Dm9" after its first chord, its notes are the white-key collection), C-major profile and silence, 120 BPM tempo. Verified: `npm test` 8/8; the inline script passes `node --check`.
+- **Unused display topic removed** — `display.json` no longer declares `topic: APK.audio/Gui/Display/DroneKiln`; the page has no MQTT client. The OS launcher does not need the field.
+- **Brand accent from the suite palette** — `index.html` links W09's `/FrontEnd/shared/apk-palette.css` before its own style; `--rose`, `--rose-soft`, `--rose-wash` are now `var(--accent / --accent-hover / --accent-tint, <own rose>)`, so inside APK:OS the kiln wears the brand accent and from disk or another host it keeps its own. The kiln's other tokens stay local (they win by order). Part of the APK:OS Softapps tile (Generators › Audio Signal & Drone Generator).

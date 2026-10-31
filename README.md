@@ -13,7 +13,7 @@
 ---
 
 ## ⚙️ Repository Overview
-One self-contained file, `index.html` (HTML, CSS and one inline script; no build, no dependencies, no server), plus `display.json`, the launcher manifest. It is a standalone Git repository mounted as a submodule at `PODS/POD.THIN/Softapps/PROCESSOR/PROCESSOR.DroneKiln`.
+Two files and no build: `index.html` (HTML, CSS and the UI script) and `kiln-dsp.js` (the FFT, the stretcher and the assay math — a classic script, so the page still opens from disk), plus `display.json`, the launcher manifest. No dependencies, no server. It is a standalone Git repository mounted as a submodule at `PODS/POD.THIN/Softapps/PROCESSOR/PROCESSOR.DroneKiln`.
 
 What the page does, all in the browser:
 - **Load**: pick or drop one audio file (anything `decodeAudioData` reads — WAV, MP3, M4A, FLAC, OGG), or press **Use the demo phrase** for a 7-second Dm9 figure rendered in an `OfflineAudioContext`.
@@ -28,8 +28,8 @@ What the page does, all in the browser:
 * **Run**: open `index.html` in a browser (from disk works; serve it over `localhost` or https to get the AudioWorklet path).
 * **Web Portal Entry**: `display.json` → `APK:Softapps/PROCESSOR/PROCESSOR.DroneKiln/index.html` (id `DroneKiln`, autostart off)
 * **Declared channels**: none — the page has no MQTT client and publishes nothing, so `display.json` declares no `dataChannels`.
-* **Network**: the only network reference is the Google Fonts stylesheet; audio is never uploaded.
-* **Tests**: none.
+* **Network**: the Google Fonts stylesheet, and inside APK:OS the suite palette (`/FrontEnd/shared/apk-palette.css`, for the brand accent); audio is never uploaded.
+* **Tests**: `npm test` — headless `node:test` of `kiln-dsp.js` (FFT round trip, window rounding, stretcher output, key, tempo).
 * **Remote Repository**: `https://github.com/LikeDotAudio/APK.softapp.PROCESSOR.DroneKiln.git`
 
 ---
@@ -38,10 +38,10 @@ What the page does, all in the browser:
 The principles the code follows, and where it shows them:
 
 - **Measure both ends the same way.** Source and drone pass through the same analysis code, so the two assay columns differ only by the kiln. — `index.html` (header comment; `startAssay`, `meter`)
-- **One kiln, not two.** The AudioWorklet module is generated from the very `FFT` and `Stretcher` source the page uses, rather than a second copy. — `index.html` (`kilnModule`)
+- **One kiln, not two.** The AudioWorklet module is generated from the very `FFT` and `Stretcher` source the page uses (`kiln-dsp.js`), rather than a second copy. — `index.html` (`kilnModule`)
 - **Keep going on an error.** No AudioWorklet → fall back to a ScriptProcessor rather than make no sound; an undecodable file gets a plain message and the previous sound stays loaded; a failed save says why (declined, too large, other). — `index.html` (`kilnModule` comment, `loadFile`, `toggleRec`)
 - **The audio never leaves the page.** Every transform is local; no upload path exists. — `index.html` (header `MUST NOT`)
-- **No machinery.** One file, no build, no framework. — `index.html`
+- **No machinery.** No build, no framework. — `index.html`, `kiln-dsp.js`
 - **Where it does not hold:** the record button exists only inside the claude.ai artifact runtime.
 
 Each principle with its line numbers: [PRINCIPLES](Documentation/%F0%9F%8F%9BPhilosophy/PRINCIPLES.md). How it works: [ARCHITECTURE](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/ARCHITECTURE.md). How it ships: [DELIVERY](Documentation/%F0%9F%8C%8DPublishing/DELIVERY.md). The wiki home: [Documentation/README.md](Documentation/README.md).
