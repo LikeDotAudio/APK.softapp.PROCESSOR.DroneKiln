@@ -452,6 +452,7 @@ input[type=range]:disabled::-moz-range-thumb{background:var(--faint)}
       </div>
     </div>
     <p class="msg" id="msg"></p>
+    <div id="problem"></div>
   </section>
 
   <section class="panel stage" aria-label="Output spectrum">
@@ -545,6 +546,8 @@ input[type=range]:disabled::-moz-range-thumb{background:var(--faint)}
     transforms and playback all run locally; nothing is uploaded.</p>
 </div>
 
+<script src="vendor/apk-contracts/apk-contracts.global.js"></script>
+<script src="vendor/apk-softapp/apk-softapp.js"></script>
 <script src="kiln-dsp.js"></script>
 <!-- THE ONE TABLE (FrontEnd/shared/apk-table.*, vendored; check.sh webshared) -->
 <script src="vendor/apk-table/apk-table.js"></script>
@@ -572,7 +575,38 @@ var downloads=null;
 var buffer=null, playing=false;
 var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function say(t){msgEl.textContent=t||"";}
+function say(t){msgEl.textContent=t||""; if(t===""||t==null) clearProblem();}
+var problemEl=$("problem");
+function clearProblem(){if(problemEl) problemEl.textContent="";}
+/* what happened / why / do this, inline under the source panel (apk-softapp.js) */
+function problem(code,opts){
+  opts=opts||{};
+  if(window.APKSoftapp){opts.into=problemEl;APKSoftapp.showProblem(code,opts);say(" ");}
+  else say((opts.detail||code)+((opts.fix&&opts.fix[0])?" — "+opts.fix[0]:""));
+}
+if(window.APKSoftapp) APKSoftapp.describe({
+  name:"Drone Kiln",
+  does:"Paulstretch in the browser: stretches a song into a standing drone and measures source and drone with the same assay.",
+  inputs:[
+    {name:"Audio file",from:"Choose a file / Replace, or drop it on the page (WAV, MP3, M4A, FLAC, OGG) — decoded locally, never uploaded",kind:"file"},
+    {name:"Demo phrase",from:"Use the demo phrase — a D minor 9 figure synthesised offline in the page"}
+  ],
+  outputs:[
+    {name:"Drone audio",to:"the speakers (Web Audio), at the Level slider"},
+    {name:"Assay",to:"the Assay table and pitch-class bars: source measured on load, drone measured live"},
+    {name:"Recorded take",to:"a .webm/.mp4 download (only where the host offers downloads; Record take button)",kind:"file"}
+  ],
+  controls:[
+    {name:"Stretch",how:"slider — how far apart the windows are laid down"},
+    {name:"Smear",how:"slider — how much each bin's phase is scrambled"},
+    {name:"Window",how:"slider — slice length"},
+    {name:"Play / Stop",how:"button — starts and stops the kiln"},
+    {name:"Level",how:"slider — output gain"},
+    {name:"Waveform",how:"click — moves the stretch head"},
+    {name:"Record take / Stop & save",how:"button — records the drone and offers the file"}
+  ],
+  problems:["file_unreadable","unsupported_browser","save_failed","script_error"]
+});
 function fmt(sec){
   sec=Math.max(0,Math.round(sec));
   var h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s=sec%60;
@@ -832,7 +866,8 @@ function start(){
         if(!playing||node) return;
         node=new AudioWorkletNode(ctx,"drone-kiln",{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[2]});
         node.port.onmessage=function(e){if(engine&&e.data&&typeof e.data.pos==="number") engine.pos=e.data.pos;};
-        node.onprocessorerror=function(){say("The kiln stopped on the audio thread — press Play to start it again.");stop();};
+        node.onprocessorerror=function(){stop();problem("script_error",{subject:"Audio thread",detail:"The kiln stopped on the audio thread.",
+          fix:["Press Play to start it again; if it keeps stopping, lower Window (shorter slices cost less CPU)."],onRetry:start});};
         kilnLoad();
         node.connect(gainNode);
       }).catch(function(){
@@ -910,8 +945,9 @@ function loadFile(f){
   }).then(function(buf){
     if(playing) stop();
     adopt(buf,f.name,(f.size/1048576).toFixed(1)+" MB");
-  }).catch(function(){
-    say("That file could not be decoded. Try WAV, MP3, M4A, FLAC or OGG.");
+  }).catch(function(err){
+    problem("file_unreadable",{subject:f.name,detail:"The browser could not decode it"+(err&&err.message?": "+err.message:"."),
+      fix:["Try WAV, MP3, M4A, FLAC or OGG — or convert the file to WAV and drop it again."]});
   });
 }
 $("pick").addEventListener("click",function(){fileIn.click();});
@@ -958,6 +994,9 @@ $("demo").addEventListener("click",function(){
   oc.startRendering().then(function(buf){
     if(playing) stop();
     adopt(buf,"Demo phrase — D minor 9","synthesised here");
+  }).catch(function(err){
+    problem("unsupported_browser",{subject:"Demo phrase",detail:"Offline rendering failed"+(err&&err.message?": "+err.message:"."),
+      fix:["Drop an audio file instead, or open the kiln in a current Chrome, Edge, Firefox or Safari."]});
   });
 });
 
@@ -989,7 +1028,7 @@ function toggleRec(){
     return;
   }
   if(!playing) start();
-  if(!streamDest){say("Recording is not available in this browser.");return;}
+  if(!streamDest){problem("unsupported_browser",{subject:"Record take",detail:"Recording is not available in this browser."});return;}
   chunks=[]; recBytes=0; recStart=performance.now();
   recorder=new MediaRecorder(streamDest.stream,{mimeType:recFmt[0],audioBitsPerSecond:128000});
   recorder.ondataavailable=function(e){
@@ -1012,8 +1051,8 @@ function toggleRec(){
     }).catch(function(err){
       var code=err&&err.code;
       if(code==="declined") say("Save cancelled — the take is gone.");
-      else if(code==="too_large") say("That take is over 16 MB. Record a shorter one.");
-      else say("The file could not be saved"+(err&&err.message?": "+err.message:"."));
+      else if(code==="too_large") problem("save_failed",{subject:fn,detail:"That take is over 16 MB.",fix:["Record a shorter take (it stops itself near 15 MB)."]});
+      else problem("save_failed",{subject:fn,detail:"The file could not be saved"+(err&&err.message?": "+err.message:".")});
     });
   };
   recorder.start(1000);
