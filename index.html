@@ -24,6 +24,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="vendor/apk-table/apk-table.css">
 </head>
 <body>
 <title>Drone Kiln</title>
@@ -329,18 +330,19 @@ input[type=range]:disabled::-moz-range-thumb{background:var(--faint)}
   color:var(--muted);line-height:1.55;
 }
 .tablewrap{overflow-x:auto;margin:0 -2px}
-table.mtab{
-  border-collapse:collapse;width:100%;min-width:440px;
+.mtab .apk-table-scroll{border:0}
+.mtab table.apk-table{
+  border-collapse:collapse;width:100%;min-width:440px;color:inherit;font-size:inherit;
   font-variant-numeric:tabular-nums;
 }
-.mtab th{
+.mtab table.apk-table th{
   font-family:"IBM Plex Mono",ui-monospace,monospace;
   font-size:10.5px;font-weight:400;letter-spacing:.13em;text-transform:uppercase;
   color:var(--faint);text-align:right;padding:0 0 7px 14px;
   border-bottom:1px solid var(--line);white-space:nowrap;
 }
-.mtab th:first-child{text-align:left;padding-left:2px}
-.mtab td{
+.mtab table.apk-table th:first-child{text-align:left;padding-left:2px}
+.mtab table.apk-table td{
   padding:8px 0 8px 14px;border-bottom:1px solid var(--line-soft);
   font-size:13.5px;text-align:right;white-space:nowrap;
 }
@@ -502,12 +504,7 @@ table.mtab{
       live, from the spectrum you are hearing.</p>
 
     <div class="tablewrap">
-      <table class="mtab">
-        <thead>
-          <tr><th>Measure</th><th>Source</th><th>Drone</th><th>Fate</th></tr>
-        </thead>
-        <tbody id="mrows"></tbody>
-      </table>
+      <div class="apk-table-host mtab" id="mrows"></div>
     </div>
 
     <div class="chroma">
@@ -549,6 +546,9 @@ table.mtab{
 </div>
 
 <script src="kiln-dsp.js"></script>
+<!-- THE ONE TABLE (FrontEnd/shared/apk-table.*, vendored; check.sh webshared) -->
+<script src="vendor/apk-table/apk-table.js"></script>
+<script src="kiln-table.js"></script>
 <script>
 (function(){
 "use strict";
@@ -1217,16 +1217,8 @@ function meter(){
 }
 
 /* ---------- rendering ---------- */
-var cells={};
+var assay=kilnAssayTable(mrows, METRICS);   /* APKTable 'dronekiln-assay' (kiln-table.js) */
 (function buildRows(){
-  METRICS.forEach(function(m){
-    var tr=document.createElement("tr");
-    tr.innerHTML='<td class="m"><b>'+m.label+'</b><span>'+m.note+'</span></td>'+
-                 '<td class="v src pend">—</td><td class="v dr pend">—</td>'+
-                 '<td><span class="chip none">—</span></td>';
-    mrows.appendChild(tr);
-    cells[m.k]={s:tr.children[1], d:tr.children[2], f:tr.children[3].firstChild};
-  });
   for(var i=0;i<12;i++){
     var d=document.createElement("div");
     d.className="pc";
@@ -1235,16 +1227,6 @@ var cells={};
     chromaBars.appendChild(d);
   }
 })();
-
-function setCell(td,text,pending){
-  td.textContent=text;
-  td.classList.toggle("pend",!!pending);
-}
-function setFate(k,label,cls){
-  var c=cells[k].f;
-  c.textContent=label;
-  c.className="chip "+cls;
-}
 
 function fateOf(k){
   if(!srcA||!droneA||droneA.silent) return null;
@@ -1268,7 +1250,7 @@ function renderAssay(){
   var s=srcA, d=droneA, live=d&&!d.silent;
 
   METRICS.forEach(function(m){
-    var c=cells[m.k], sv="—", dv="—";
+    var sv="—", dv="—";
     if(s){
       if(m.k==="peak") sv=dbTxt(s.peak);
       else if(m.k==="rms") sv=dbTxt(s.rms);
@@ -1289,12 +1271,10 @@ function renderAssay(){
       else if(m.k==="tempo") dv="none";
       else if(m.k==="key") dv=d.key?d.key.name:"—";
     }
-    setCell(c.s,sv,!s);
-    setCell(c.d,dv,!live);
-    var f=fateOf(m.k);
-    if(f) setFate(m.k,f[0],f[1]);
-    else setFate(m.k,"—","none");
+    var f=fateOf(m.k)||["—","none"];
+    assay.set(m.k,sv,dv,!s,!live,f[0],f[1]);
   });
+  assay.draw();
 
   /* chroma */
   var maxS=0,maxD=0,i;
