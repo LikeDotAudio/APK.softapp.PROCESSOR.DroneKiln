@@ -27,5 +27,14 @@
 - **Unused display topic removed** — `display.json` no longer declares `topic: APK.audio/Gui/Display/DroneKiln`; the page has no MQTT client. The OS launcher does not need the field.
 - **Brand accent from the suite palette** — `index.html` links W09's `/FrontEnd/shared/apk-palette.css` before its own style; `--rose`, `--rose-soft`, `--rose-wash` are now `var(--accent / --accent-hover / --accent-tint, <own rose>)`, so inside APK:OS the kiln wears the brand accent and from disk or another host it keeps its own. The kiln's other tokens stay local (they win by order). Part of the APK:OS Softapps tile (Generators › Audio Signal & Drone Generator).
 
+## Delivered 2026-11-11 – 2026-11-12
+
+From this repository's own commits (the commit message is the record):
+
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (report.ts: LogLine + ProblemRecord, System/Problems family) (`0f5e9e6`)
+- vendor/apk-softapp: re-vendored — every problem card is reported through the SDK (ROAD-3695 step 2) (`942b419`)
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (five report codes, ROAD-3695; unit-gate, ROAD-3684) (`6c430ff`)
+- re-vendor apk-contracts web bundle: contracts 2.4.0 retires APK.audio/Tests/{suite} (ROAD-3729) (`488d33c`)
+
 ## Releases
 - **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
