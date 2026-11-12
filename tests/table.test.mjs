@@ -27,6 +27,8 @@ test('the assay is APKTable dronekiln-assay; set + draw lands in the cells', () 
 
 test('index.html loads the vendored table and draws no <table> itself', () => {
   const html = fs.readFileSync(APP + 'index.html', 'utf8');
+  // The page's own script lives in js/ (ROAD-3765); it draws no table either.
+  const page = html + [...html.matchAll(/<script[^>]* src="(js\/[^"]+)"/g)].map((m) => fs.readFileSync(APP + m[1], 'utf8')).join('\n');
   assert.match(html, /vendor\/apk-table\/apk-table\.js/);
-  assert.doesNotMatch(html, /<table|createElement\(['"]table/);
+  assert.doesNotMatch(page, /<table|createElement\(['"]table/);
 });
