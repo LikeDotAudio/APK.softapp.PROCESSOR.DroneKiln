@@ -47,5 +47,5 @@ The principles the code follows, and where it shows them:
 Each principle with its line numbers: [PRINCIPLES](Documentation/%F0%9F%8F%9BPhilosophy/PRINCIPLES.md). How it works: [ARCHITECTURE](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/ARCHITECTURE.md). How it ships: [DELIVERY](Documentation/%F0%9F%8C%8DPublishing/DELIVERY.md). The wiki home: [Documentation/README.md](Documentation/README.md).
 
 <!-- wiki:smoke -->
-**Smoke test** — ✅ PASS 3/3 since 2026-11-12 00:15 EST — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
+**Smoke test** — ✅ PASS 3/3 since 2026-11-12 00:40 EST — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->
