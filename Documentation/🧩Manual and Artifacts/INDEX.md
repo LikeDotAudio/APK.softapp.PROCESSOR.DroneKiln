@@ -8,5 +8,6 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — PROCESSOR.DroneKiln |
+| [INTERFACES.md](INTERFACES.md) | APK.softapp.PROCESSOR.DroneKiln — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — PROCESSOR.DroneKiln |
 <!-- /wiki:index -->
