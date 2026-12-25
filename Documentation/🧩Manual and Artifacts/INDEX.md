@@ -9,5 +9,6 @@ How to use it and how it is built.
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — PROCESSOR.DroneKiln |
 | [INTERFACES.md](INTERFACES.md) | APK.softapp.PROCESSOR.DroneKiln — interfaces and deployment |
+| [MANUAL.md](MANUAL.md) | Drone Kiln user manual |
 | [SMOKE.md](SMOKE.md) | Smoke test — PROCESSOR.DroneKiln |
 <!-- /wiki:index -->

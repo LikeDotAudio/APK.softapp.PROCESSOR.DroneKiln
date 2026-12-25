@@ -49,3 +49,10 @@ Each principle with its line numbers: [PRINCIPLES](Documentation/%F0%9F%8F%9BPhi
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 3/3 since 2026-11-12 00:40 EST — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->
+
+## Documentation
+
+- [Manual](Documentation/🧩Manual%20and%20Artifacts/MANUAL.md)
+- [Contracts](Documentation/🤝Standards%20and%20Protocols/CONTRACTS.md)
+- [Character](Documentation/🏛Philosophy/CHARACTER.md)
+- [Development ideas](Documentation/💡Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)
